@@ -216,6 +216,19 @@ html.reveal-pending main [data-reveal-stagger] > * {
   }
 }
 
+/* Live banner: a slow cinematic camera push inside the fixed box */
+@media (prefers-reduced-motion: no-preference) {
+  .banner-cam {
+    animation: banner-cam 22s ease-in-out infinite alternate;
+    transform-origin: 55% 55%;
+  }
+}
+
+@keyframes banner-cam {
+  from { transform: scale(1) translateX(0); }
+  to { transform: scale(1.06) translateX(-1.2%); }
+}
+
 @keyframes hero-parallax {
   from {
     transform: scale(var(--hero-zoom)) translateY(0);

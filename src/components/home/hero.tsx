@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { DecodeText } from "@/components/effects/decode-text";
 import Link from "next/link";
 import {
@@ -16,6 +15,7 @@ import {
   XLogo,
 } from "@phosphor-icons/react";
 import { ProfileAvatar } from "@/components/shared/profile-avatar";
+import { BannerFx } from "@/components/home/banner-fx";
 import { Container } from "@/components/layout/container";
 import { RotatingTitle } from "@/components/home/rotating-title";
 import { TimezoneWidget } from "@/components/home/timezone-widget";
@@ -43,15 +43,11 @@ export function Hero() {
           {/* Banner box is fixed: the same size as the original Virat banner (do not
               change its height). Only the image inside is chosen and framed.
               header-banner.jpg is pre-cropped to exactly 4:1 (head to shins). */}
-          <Image
-            src="/assets/header-banner.jpg"
-            alt="Header banner"
-            fill
-            priority
-            sizes="(max-width: 640px) 100vw, 720px"
-            className="hero-parallax object-cover"
-          />
-          <div className="absolute inset-0 bg-black/10" />
+          <div className="hero-parallax absolute inset-0">
+            {/* Live wallpaper: image + rain, fog, lights, eyes, sword glow, lightning */}
+            <BannerFx />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-black/10" />
           </div>
         </div>
 
